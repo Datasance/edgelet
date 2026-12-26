@@ -137,6 +137,7 @@ The result is `kube/build/edgelet-kube`.
 - Report a problem in the [issues](https://github.com/eclipse-iofog/edgelet/issues). Add the output of `edgelet-kube kubectl version`, the Linux distribution and the init system.
 - Report a security problem as described in [SECURITY.md](../SECURITY.md), not in an issue.
 - See [CONTRIBUTING.md](../CONTRIBUTING.md) before you open a pull request.
+- [SBOM.md](SBOM.md) lists the components of edgelet-kube, and [LICENSE-3RD-PARTY.md](LICENSE-3RD-PARTY.md) has their licenses.
 
 ## License
 

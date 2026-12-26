@@ -90,7 +90,7 @@ See the [edgelet-kube README](kube/README.md).
 
 ## Contributing
 
-[CONTRIBUTING.md](CONTRIBUTING.md) shows how to build and test both products. Report a problem in the [issues](https://github.com/eclipse-iofog/edgelet/issues), and a security problem as described in [SECURITY.md](SECURITY.md). [SBOM.md](SBOM.md) lists the dependencies.
+[CONTRIBUTING.md](CONTRIBUTING.md) shows how to build and test both products. Report a problem in the [issues](https://github.com/eclipse-iofog/edgelet/issues), and a security problem as described in [SECURITY.md](SECURITY.md). [SBOM.md](SBOM.md) lists the dependencies of Edgelet, and [kube/SBOM.md](kube/SBOM.md) those of edgelet-kube.
 
 ## License
 
