@@ -3380,7 +3380,7 @@
   "metadata": {
     "component": {
       "bom-ref": "pkg:golang/github.com/eclipse-iofog/edgelet",
-      "description": "Source tree. This document does not describe one built binary.",
+      "description": "Source tree of Edgelet. This document does not describe one built binary. edgelet-kube has its own SBOM in kube/.",
       "licenses": [
         {
           "expression": "NOASSERTION"
@@ -3403,7 +3403,7 @@
       ]
     }
   },
-  "serialNumber": "urn:uuid:b8fba575-f19f-534b-b29a-670fb41e502b",
+  "serialNumber": "urn:uuid:3b44977e-d4ec-5da8-b22b-e1e078d7112b",
   "specVersion": "1.6",
   "version": 1
 }

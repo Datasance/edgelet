@@ -12,6 +12,7 @@ func edgeletDoc(subject Component, comps []Component) sbom.Doc {
 		Text: sbom.Text{
 			Generator: "licensegen",
 			Intro: []string{
+				"This file covers **Edgelet**, the node agent. edgelet-kube is a separate Go module with releases of its own, and its SBOM is in [`kube/SBOM.md`](kube/SBOM.md).",
 				"This file describes the **source tree**: which components this commit links and embeds, at which versions, under which licenses. It is not the SBOM of a built binary. GitHub Releases ship one CycloneDX file and one SPDX file beside each `edgelet-<os>-<arch>` binary. Those files add the binary hash and, on Linux, the staged embed file hashes.",
 				"`sbom.cdx.json` and `sbom.spdx.json` list required and optional components that have a version. They omit excluded modules, which are not compiled into a shipped binary. They also omit contained programs that have no upstream version of their own (BusyBox, iproute2, iptables, nftables, ebtables, and util-linux). Those programs stay in the inventory below and in `LICENSE-3RD-PARTY.md`. They are shipped inside the pinned k3s-root tarball.",
 				"Container image attestations are not in this document.",
@@ -36,6 +37,7 @@ func edgeletDoc(subject Component, comps []Component) sbom.Doc {
 				"Timestamps are the Unix epoch so a regeneration of an unchanged tree is byte-identical.",
 			},
 			NoticesIntro: []string{
+				"This file covers Edgelet. The notices of edgelet-kube are in `kube/LICENSE-3RD-PARTY.md`.",
 				"This file is the license text for components in `SBOM.md`. A GitHub Release copies it next to the binaries.",
 				"GPL components are BusyBox, iproute2, iptables, nftables, ebtables, util-linux (staged from the pinned k3s-root tag), and crun (pinned tag). Their corresponding source is the k3s-root tag and the crun tag named in `SBOM.md`.",
 			},
