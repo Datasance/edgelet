@@ -6,7 +6,7 @@ This file covers **edgelet-kube**. Edgelet, the node agent, is a separate Go mod
 
 It describes the **source tree**: which components this commit links and embeds, at which versions, under which licenses. It is not the SBOM of a built binary. A release has one CycloneDX file and one SPDX file beside each `edgelet-kube-linux-<arch>` binary, with the hash of the binary and of each embedded file. It also has both files beside each `edgelet-kube-airgap-images-<arch>.tar.zst` archive, with the images in it.
 
-`sbom.cdx.json` and `sbom.spdx.json` list required and optional components that have a version. They omit excluded modules, which are not compiled into a shipped binary. They also omit contained programs that have no upstream version of their own (BusyBox, iproute2, iptables, ipset, nftables, ebtables, and util-linux). Those programs stay in the inventory below and in `LICENSE-3RD-PARTY.md`. They are shipped inside the pinned k3s-root tarball.
+`sbom.cdx.json` and `sbom.spdx.json` list required and optional components that have a version. They omit excluded modules, which are not compiled into a shipped binary. They also omit contained parts that have no upstream version of their own, or whose version depends on the build host: the programs of the pinned k3s-root tarball (BusyBox, iproute2, iptables, ipset, nftables, ebtables, and util-linux) and the C libraries in crun and the server. Those stay in the inventory below and in `LICENSE-3RD-PARTY.md`.
 
 ## Scopes
 
@@ -16,7 +16,7 @@ It describes the **source tree**: which components this commit links and embeds,
 | optional | Compiled into tests only |
 | excluded | Present in `go list -m all` and compiled into nothing here |
 
-Required 334, optional 8, excluded 487.
+Required 343, optional 8, excluded 487.
 
 ## Inventory
 
@@ -24,18 +24,27 @@ Required 334, optional 8, excluded 487.
 
 | Component | Version | License | Where |
 | --- | --- | --- | --- |
+| BLAKE3 | — | CC0-1.0 OR Apache-2.0 | linux |
 | busybox | — | GPL-2.0-only | linux |
 | cert-manager (Helm chart) | v1.21.3 | Apache-2.0 | linux-fat |
 | ebtables | — | GPL-2.0-only | linux |
 | gateway-api-crd (Helm chart) | 1.6.301 | Apache-2.0 | linux-fat |
+| glibc | — | LGPL-2.1-or-later | linux |
 | Go | 1.27.5 | BSD-3-Clause | — |
 | iproute2 | — | GPL-2.0-only | linux |
 | ipset | — | GPL-2.0-only | linux |
 | iptables | — | GPL-2.0-or-later | linux |
+| json-c | — | MIT | linux |
 | k3s-root (amd64) | v0.15.4 | NOASSERTION | linux |
 | k3s-root (arm) | v0.15.4 | NOASSERTION | linux |
 | k3s-root (arm64) | v0.15.4 | NOASSERTION | linux |
 | k3s-root (riscv64) | v0.15.4 | NOASSERTION | linux |
+| libcap | — | BSD-3-Clause OR GPL-2.0-only | linux |
+| libcrun | — | LGPL-2.1-or-later | linux |
+| libgcc | — | GPL-3.0-or-later WITH GCC-exception-3.1 | linux |
+| libocispec | — | LicenseRef-libocispec | linux |
+| libseccomp | — | LGPL-2.1-only | linux |
+| libsystemd | — | LGPL-2.1-or-later | linux |
 | nftables | — | GPL-2.0-only | linux |
 | SQLite | 3.53.4 | LicenseRef-SQLite-PublicDomain | linux-fat |
 | traefik (Helm chart) | 41.6.101+up41.6.1 | Apache-2.0 | linux-fat |
@@ -868,6 +877,8 @@ Required 334, optional 8, excluded 487.
 
 The `edgelet-kube` binary embeds one zstd bundle. The bundle contains the server (`linux-fat` in the inventory), `containerd-shim-runc-v2`, crun, the CNI multicall, and a staged subset of k3s-root (`bin/busybox`, `bin/ip`, `bin/ipset`, `bin/aux`). SQLite and the Helm charts are inside the server. The bundle holds no container image.
 
+crun and the `linux-fat` program are linked statically. crun contains glibc, libgcc, libcap, libseccomp, libsystemd, and json-c from the build host, and libcrun, libocispec, and BLAKE3 from its own source tree. The `linux-fat` program contains glibc and libgcc. The shim and the CNI multicall contain no C library.
+
 k3s-root hashes in this document are the upstream tarball pins from `scripts/version.sh`. They are not hashes of the staged subset. The k3s-root source repository is Apache-2.0 for its build scripts and Buildroot config. That license does not cover the programs in the tarball; those are the GPL components listed above.
 
 Corresponding source for GPL binaries: [crun](https://github.com/containers/crun) at the pinned tag, and [k3s-root](https://github.com/k3s-io/k3s-root) at the pinned tag (buildroot config in that tag builds BusyBox, iproute2, iptables, ipset, nftables, ebtables, and util-linux).
@@ -895,7 +906,8 @@ Full license texts are in `LICENSE-3RD-PARTY.md`.
 
 - No hash of a built `edgelet-kube` binary. That hash is on the release SBOM.
 - No list of the programs inside the container images, and no license for them.
-- No entry for the C libraries of the build host that are linked statically into the server, the shim, and crun, such as glibc and libseccomp.
+- No version of the C libraries of the build host. The release SBOM has the versions that a binary was built with.
+- No list of the libraries that the k3s-root programs were built with.
 - No entry for the Edgelet packages from this repository that edgelet-kube links. Third-party modules they use are in the inventory.
 - No file-level analysis of Go module contents. SPDX `filesAnalyzed` is false.
 - The subject version is `NOASSERTION` because this file describes the tree, not a release tag.

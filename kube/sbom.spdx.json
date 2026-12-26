@@ -3,12 +3,12 @@
   "creationInfo": {
     "created": "1970-01-01T00:00:00Z",
     "creators": [
-      "Tool: license-gen-1.0.1"
+      "Tool: license-gen-1.0.2"
     ]
   },
   "dataLicense": "CC0-1.0",
-  "documentNamespace": "https://github.com/eclipse-iofog/edgelet/kube/sbom/dbcd207a8dfec82a4d0c36b79513f7e600cbdee40e9917d39276459f184cb999",
-  "extractedLicensingInfos": [
+  "documentNamespace": "https://github.com/eclipse-iofog/edgelet/kube/sbom/49714b4acf8d75907603cda502aa98fbca4d28ac696e731ad6bdf9556a1ffcb2",
+  "hasExtractedLicensingInfos": [
     {
       "extractedText": "SQLite Is Public Domain\n\nThe author disclaims copyright to this source code.  In place of\na legal notice, here is a blessing:\n\n   May you do good and not evil.\n   May you find forgiveness for yourself and forgive others.\n   May you share freely, never taking more than you give.\n",
       "licenseId": "LicenseRef-SQLite-PublicDomain"
@@ -38,7 +38,7 @@
       "SPDXID": "SPDXRef-pkg-generic-cert-manager-chart-v1.21.3",
       "checksums": [
         {
-          "algorithm": "SHA-256",
+          "algorithm": "SHA256",
           "checksumValue": "9ec67938b2981d8b333af61b3fcf53e26b4f6f5deb7ccda3de4ea116bb373a17"
         }
       ],
@@ -62,7 +62,7 @@
       "SPDXID": "SPDXRef-pkg-generic-gateway-api-crd-chart-1.6.301",
       "checksums": [
         {
-          "algorithm": "SHA-256",
+          "algorithm": "SHA256",
           "checksumValue": "ebf6ee78ce4e787f4894df6c6ebcc2d2eb7320ed7f29c06197f2403084022001"
         }
       ],
@@ -104,7 +104,7 @@
       "SPDXID": "SPDXRef-pkg-generic-k3s-root-v0.15.4-arch-amd64",
       "checksums": [
         {
-          "algorithm": "SHA-256",
+          "algorithm": "SHA256",
           "checksumValue": "658581f9dba924b24dcca14fcbb7237d69c9d3cd56995558d56efcd522263ea9"
         }
       ],
@@ -128,7 +128,7 @@
       "SPDXID": "SPDXRef-pkg-generic-k3s-root-v0.15.4-arch-arm",
       "checksums": [
         {
-          "algorithm": "SHA-256",
+          "algorithm": "SHA256",
           "checksumValue": "2a09ec8b4ab7a7fd41f9caa0b04a15cc631c2682f27f6f3605a77684717f3ac4"
         }
       ],
@@ -152,7 +152,7 @@
       "SPDXID": "SPDXRef-pkg-generic-k3s-root-v0.15.4-arch-arm64",
       "checksums": [
         {
-          "algorithm": "SHA-256",
+          "algorithm": "SHA256",
           "checksumValue": "80b65fd619c8534a5cfe09310217a588e7cbb43f2f95b5f3dedcf2b39495dafc"
         }
       ],
@@ -176,7 +176,7 @@
       "SPDXID": "SPDXRef-pkg-generic-k3s-root-v0.15.4-arch-riscv64",
       "checksums": [
         {
-          "algorithm": "SHA-256",
+          "algorithm": "SHA256",
           "checksumValue": "fd5e0b38c0e13fba14ff45df2c0cb89fc8ae8b1c6f5a7480fd24f1d2b644b29e"
         }
       ],
@@ -218,7 +218,7 @@
       "SPDXID": "SPDXRef-pkg-generic-traefik-chart-41.6.101-2Bup41.6.1",
       "checksums": [
         {
-          "algorithm": "SHA-256",
+          "algorithm": "SHA256",
           "checksumValue": "58f896d1ecbc981aecd9999765bab81627858a89a936ec0c5954064e7634280d"
         }
       ],
@@ -242,7 +242,7 @@
       "SPDXID": "SPDXRef-pkg-generic-traefik-crd-chart-41.6.101-2Bup41.6.1",
       "checksums": [
         {
-          "algorithm": "SHA-256",
+          "algorithm": "SHA256",
           "checksumValue": "e519eccf3d8f5d7a2ba321c5455a2760d5c58a8cf87df7933a112188c3026a3f"
         }
       ],
@@ -5590,7 +5590,7 @@
       "SPDXID": "SPDXRef-pkg-oci-busybox-sha256-a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec-repository-url-docker.io-library-busybox-tag-1.37.0",
       "checksums": [
         {
-          "algorithm": "SHA-256",
+          "algorithm": "SHA256",
           "checksumValue": "a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec"
         }
       ],
@@ -5614,7 +5614,7 @@
       "SPDXID": "SPDXRef-pkg-oci-cert-manager-acmesolver-sha256-c8c1225bb2fe8ab37a330b77f0d8c2ee6a41210fcb54fc07ca606ab9a022b8b7-repository-url-quay.io-jetstack-cert-manager-acmesolver-tag-v1.21.3",
       "checksums": [
         {
-          "algorithm": "SHA-256",
+          "algorithm": "SHA256",
           "checksumValue": "c8c1225bb2fe8ab37a330b77f0d8c2ee6a41210fcb54fc07ca606ab9a022b8b7"
         }
       ],
@@ -5638,7 +5638,7 @@
       "SPDXID": "SPDXRef-pkg-oci-cert-manager-cainjector-sha256-083d0e906f8eb44e255fe4ff817ae54e49f9ed82e22f1011bb4e9e4f4b8a641f-repository-url-quay.io-jetstack-cert-manager-cainjector-tag-v1.21.3",
       "checksums": [
         {
-          "algorithm": "SHA-256",
+          "algorithm": "SHA256",
           "checksumValue": "083d0e906f8eb44e255fe4ff817ae54e49f9ed82e22f1011bb4e9e4f4b8a641f"
         }
       ],
@@ -5662,7 +5662,7 @@
       "SPDXID": "SPDXRef-pkg-oci-cert-manager-controller-sha256-9f4f96a33c7774cef24466fcd85031997531a03a8d117f151126baa8d1290dcc-repository-url-quay.io-jetstack-cert-manager-controller-tag-v1.21.3",
       "checksums": [
         {
-          "algorithm": "SHA-256",
+          "algorithm": "SHA256",
           "checksumValue": "9f4f96a33c7774cef24466fcd85031997531a03a8d117f151126baa8d1290dcc"
         }
       ],
@@ -5686,7 +5686,7 @@
       "SPDXID": "SPDXRef-pkg-oci-cert-manager-startupapicheck-sha256-1c519d4afca1413d1e4ccd78bdc756184418ab55a34569a3b3de39d32f9974e1-repository-url-quay.io-jetstack-cert-manager-startupapicheck-tag-v1.21.3",
       "checksums": [
         {
-          "algorithm": "SHA-256",
+          "algorithm": "SHA256",
           "checksumValue": "1c519d4afca1413d1e4ccd78bdc756184418ab55a34569a3b3de39d32f9974e1"
         }
       ],
@@ -5710,7 +5710,7 @@
       "SPDXID": "SPDXRef-pkg-oci-cert-manager-webhook-sha256-055ac8e9de6a0ba6763794838fe38944acc650f68ebe1b01dd8be079e580f458-repository-url-quay.io-jetstack-cert-manager-webhook-tag-v1.21.3",
       "checksums": [
         {
-          "algorithm": "SHA-256",
+          "algorithm": "SHA256",
           "checksumValue": "055ac8e9de6a0ba6763794838fe38944acc650f68ebe1b01dd8be079e580f458"
         }
       ],
@@ -5734,7 +5734,7 @@
       "SPDXID": "SPDXRef-pkg-oci-coredns-sha256-0a9d8c8ddf34347eb59aad9a8784f0710de88d6d112726d11d271f9bc6daca26-repository-url-registry.k8s.io-coredns-coredns-tag-v1.15.0",
       "checksums": [
         {
-          "algorithm": "SHA-256",
+          "algorithm": "SHA256",
           "checksumValue": "0a9d8c8ddf34347eb59aad9a8784f0710de88d6d112726d11d271f9bc6daca26"
         }
       ],
@@ -5758,7 +5758,7 @@
       "SPDXID": "SPDXRef-pkg-oci-klipper-helm-sha256-e2289066485f0bd74730401d3fbd91f6918c5e5bd100943aa743b6f39dfc3019-repository-url-docker.io-rancher-klipper-helm-tag-v0.14.0-build20261106",
       "checksums": [
         {
-          "algorithm": "SHA-256",
+          "algorithm": "SHA256",
           "checksumValue": "e2289066485f0bd74730401d3fbd91f6918c5e5bd100943aa743b6f39dfc3019"
         }
       ],
@@ -5782,7 +5782,7 @@
       "SPDXID": "SPDXRef-pkg-oci-local-path-provisioner-sha256-e757967a5ec338f6a9b371c5a9688bedaa8c3578ea3dd4db329ea0084be0a86f-repository-url-docker.io-rancher-local-path-provisioner-tag-v0.0.37",
       "checksums": [
         {
-          "algorithm": "SHA-256",
+          "algorithm": "SHA256",
           "checksumValue": "e757967a5ec338f6a9b371c5a9688bedaa8c3578ea3dd4db329ea0084be0a86f"
         }
       ],
@@ -5806,7 +5806,7 @@
       "SPDXID": "SPDXRef-pkg-oci-metrics-server-sha256-9b0ba1926e1d3089673f45461c3c1416109dea33b3ba3434048defd380df329b-repository-url-registry.k8s.io-metrics-server-metrics-server-tag-v0.9.1",
       "checksums": [
         {
-          "algorithm": "SHA-256",
+          "algorithm": "SHA256",
           "checksumValue": "9b0ba1926e1d3089673f45461c3c1416109dea33b3ba3434048defd380df329b"
         }
       ],
@@ -5830,7 +5830,7 @@
       "SPDXID": "SPDXRef-pkg-oci-pause-sha256-df6d2fb5cff97c4070a12953a34a56422879f1e02b43400f1caf1cbd530458b1-repository-url-docker.io-portainer-pause-tag-latest",
       "checksums": [
         {
-          "algorithm": "SHA-256",
+          "algorithm": "SHA256",
           "checksumValue": "df6d2fb5cff97c4070a12953a34a56422879f1e02b43400f1caf1cbd530458b1"
         }
       ],
@@ -5854,7 +5854,7 @@
       "SPDXID": "SPDXRef-pkg-oci-traefik-sha256-f4bb143d1135a579b630ed491e17ec50f6f7c9c6a30585ff3d385471d2a86f5a-repository-url-docker.io-library-traefik-tag-v3.7.17",
       "checksums": [
         {
-          "algorithm": "SHA-256",
+          "algorithm": "SHA256",
           "checksumValue": "f4bb143d1135a579b630ed491e17ec50f6f7c9c6a30585ff3d385471d2a86f5a"
         }
       ],

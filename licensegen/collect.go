@@ -72,6 +72,13 @@ func edgeletInventory(repo string, _ []string) ([]Component, Component, error) {
 	for _, c := range embedComponents(pins, shimSource, "bin/busybox, bin/ip, and bin/aux", gpl) {
 		add(c)
 	}
+	clibs, err := cLibraryComponents(repo, pins)
+	if err != nil {
+		return nil, Component{}, err
+	}
+	for _, c := range clibs {
+		add(c)
+	}
 	add(pauseComponent(pins))
 	add(goComponent(pins, goLicense))
 

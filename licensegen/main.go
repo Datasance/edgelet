@@ -106,6 +106,10 @@ func writeRelease(p product, repo, binary, stage, version, outDir string) error 
 		if err != nil {
 			return err
 		}
+		selected, err = applyCLibraries(p, selected, filepath.Join(repo, "build", "c-libraries.txt"), version, arch)
+		if err != nil {
+			return err
+		}
 	}
 	return writeArtifactDocs(p, subject, selected, binary, outDir)
 }

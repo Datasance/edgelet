@@ -80,6 +80,11 @@ func kubeInventory(repo string, archs []string) ([]Component, Component, error) 
 		containedProject("ipset", "GPL-2.0-only", gpl, roots, "bin/ipset, staged as bin/aux/ipset. k3s-root enables BR2_PACKAGE_IPSET."),
 		goComponent(pins, goLicense))
 
+	clibs, err := cLibraryComponents(repo, pins)
+	if err != nil {
+		return fail(err)
+	}
+	comps = append(comps, clibs...)
 	charts, err := chartComponents(repo)
 	if err != nil {
 		return fail(err)
@@ -422,7 +427,7 @@ func kubeDoc(subject Component, comps []Component) sbom.Doc {
 			Intro: []string{
 				"This file covers **edgelet-kube**. Edgelet, the node agent, is a separate Go module with releases of its own, and its SBOM is in [`SBOM.md`](../SBOM.md) in the repository root.",
 				"It describes the **source tree**: which components this commit links and embeds, at which versions, under which licenses. It is not the SBOM of a built binary. A release has one CycloneDX file and one SPDX file beside each `edgelet-kube-linux-<arch>` binary, with the hash of the binary and of each embedded file. It also has both files beside each `edgelet-kube-airgap-images-<arch>.tar.zst` archive, with the images in it.",
-				"`sbom.cdx.json` and `sbom.spdx.json` list required and optional components that have a version. They omit excluded modules, which are not compiled into a shipped binary. They also omit contained programs that have no upstream version of their own (BusyBox, iproute2, iptables, ipset, nftables, ebtables, and util-linux). Those programs stay in the inventory below and in `LICENSE-3RD-PARTY.md`. They are shipped inside the pinned k3s-root tarball.",
+				"`sbom.cdx.json` and `sbom.spdx.json` list required and optional components that have a version. They omit excluded modules, which are not compiled into a shipped binary. They also omit contained parts that have no upstream version of their own, or whose version depends on the build host: the programs of the pinned k3s-root tarball (BusyBox, iproute2, iptables, ipset, nftables, ebtables, and util-linux) and the C libraries in crun and the server. Those stay in the inventory below and in `LICENSE-3RD-PARTY.md`.",
 			},
 			Scopes: map[string]string{
 				scopeRequired: "Linked into a shipped binary, staged into the embed bundle, or a container image of the add-ons",
@@ -434,6 +439,7 @@ func kubeDoc(subject Component, comps []Component) sbom.Doc {
 					Title: "Embed bundle",
 					Paragraphs: []string{
 						"The `edgelet-kube` binary embeds one zstd bundle. The bundle contains the server (`linux-fat` in the inventory), `containerd-shim-runc-v2`, crun, the CNI multicall, and a staged subset of k3s-root (`bin/busybox`, `bin/ip`, `bin/ipset`, `bin/aux`). SQLite and the Helm charts are inside the server. The bundle holds no container image.",
+						cLibraryNote,
 						"k3s-root hashes in this document are the upstream tarball pins from `scripts/version.sh`. They are not hashes of the staged subset. The k3s-root source repository is Apache-2.0 for its build scripts and Buildroot config. That license does not cover the programs in the tarball; those are the GPL components listed above.",
 						"Corresponding source for GPL binaries: [crun](https://github.com/containers/crun) at the pinned tag, and [k3s-root](https://github.com/k3s-io/k3s-root) at the pinned tag (buildroot config in that tag builds BusyBox, iproute2, iptables, ipset, nftables, ebtables, and util-linux).",
 					},
@@ -449,7 +455,8 @@ func kubeDoc(subject Component, comps []Component) sbom.Doc {
 			NotClaimed: []string{
 				"No hash of a built `edgelet-kube` binary. That hash is on the release SBOM.",
 				"No list of the programs inside the container images, and no license for them.",
-				"No entry for the C libraries of the build host that are linked statically into the server, the shim, and crun, such as glibc and libseccomp.",
+				"No version of the C libraries of the build host. The release SBOM has the versions that a binary was built with.",
+				"No list of the libraries that the k3s-root programs were built with.",
 				"No entry for the Edgelet packages from this repository that edgelet-kube links. Third-party modules they use are in the inventory.",
 				"No file-level analysis of Go module contents. SPDX `filesAnalyzed` is false.",
 				"The subject version is `NOASSERTION` because this file describes the tree, not a release tag.",
@@ -458,6 +465,7 @@ func kubeDoc(subject Component, comps []Component) sbom.Doc {
 			NoticesIntro: []string{
 				"This file covers edgelet-kube. It is the license text for components in `SBOM.md` beside it. A release has it as `edgelet-kube-LICENSE-3RD-PARTY.md`. The notices of Edgelet are in `LICENSE-3RD-PARTY.md` in the repository root.",
 				"GPL components are BusyBox, iproute2, iptables, ipset, nftables, ebtables, util-linux (staged from the pinned k3s-root tag), and crun (pinned tag). Their corresponding source is the k3s-root tag and the crun tag named in `SBOM.md`.",
+				cLibrarySource,
 			},
 		},
 	}

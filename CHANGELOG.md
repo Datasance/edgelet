@@ -15,6 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Upgrade without stopping microservices:** when the installed and the new version can both hand microservices over, `install.sh` replaces the embedded runtime while they keep running. The same applies to a rollback. `edgelet version --verbose` shows this as `workload handover: yes`. An upgrade from an earlier version still drains the node first.
 - **Clean stop on request:** `edgelet shutdown --drain` stops microservices before the daemon stops, whatever `shutdownPolicy` says. Stop the service right after it, or the init system starts the daemon again. It applies to the embedded engine on a one-service install.
 - **Forced reap:** `edgelet runtime reap-orphans --force` stops containers and shims left without containerd when no drain was verified. It refuses while Edgelet runs containerd.
+- **SBOM and licenses:** the SBOM and `LICENSE-3RD-PARTY.md` now include the C libraries that are linked statically into crun and the Linux runtime, such as glibc, libseccomp and libsystemd. The SBOM of a release binary names their package and version.
+- **SPDX files:** `sbom.spdx.json` and the SPDX files of a release follow SPDX 2.3 in two places. Checksums use the algorithm name `SHA256`, not `SHA-256`, and the texts of licenses outside the SPDX list are under `hasExtractedLicensingInfos`. Before, strict SPDX tools rejected the files. `licensegen` uses license-gen v1.0.2, which has both corrections.
 
 ### Fixed
 

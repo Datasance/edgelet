@@ -147,13 +147,13 @@ func applyStage(p product, comps []Component, stage, version, arch string) ([]Co
 	if sums[p.name] == "" {
 		return nil, fmt.Errorf("stage is missing the fat runtime bin/%s", p.name)
 	}
-	fatRef := fmt.Sprintf("pkg:generic/%s-fat@%s?arch=%s", p.name, url.QueryEscape(version), arch)
+	ref := fatRef(p, version, arch)
 	fat := Component{
-		Ref:      fatRef,
+		Ref:      ref,
 		Type:     "application",
 		Name:     p.name + "-fat",
 		Version:  version,
-		PURL:     fatRef,
+		PURL:     ref,
 		Scope:    scopeRequired,
 		License:  "NOASSERTION",
 		Relation: relContains,
@@ -182,6 +182,10 @@ func applyStage(p product, comps []Component, stage, version, arch string) ([]Co
 	}
 	sortComponents(comps)
 	return comps, nil
+}
+
+func fatRef(p product, version, arch string) string {
+	return fmt.Sprintf("pkg:generic/%s-fat@%s?arch=%s", p.name, url.QueryEscape(version), arch)
 }
 
 func setHashByPrefix(comps []Component, prefix, sum string) error {

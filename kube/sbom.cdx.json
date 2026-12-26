@@ -6967,12 +6967,12 @@
         {
           "name": "license-gen",
           "type": "application",
-          "version": "1.0.1"
+          "version": "1.0.2"
         }
       ]
     }
   },
-  "serialNumber": "urn:uuid:ec5f60f9-e1fa-5f69-af21-508cc625b361",
+  "serialNumber": "urn:uuid:1ffe24e7-c877-51a3-b8da-69ef6aa1102b",
   "specVersion": "1.6",
   "version": 1
 }
