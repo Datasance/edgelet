@@ -566,9 +566,7 @@ On OpenRC, the script waits until the microservices have stopped, for up to 120 
 ## Integration tests
 
 ```bash
-sudo ./test/install/install-fresh-linux.sh
-sudo ./test/install/install-upgrade-rollback.sh
-sudo ./test/install/install-airgap.sh
+sudo ./test/install/install-linux.sh           # Linux host; installs Edgelet there
 ./test/embedded/run-all.sh --ci --arch=arm64   # Lima VM on macOS
 ```
 
