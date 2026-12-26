@@ -9,6 +9,8 @@
 #   ./test/run-all.sh --suite=image-pull-failure
 #   ./test/run-all.sh --suite=init
 #   ./test/run-all.sh --suite=lifecycle [--node=alpine]
+#   ./test/run-all.sh --suite=edgelet-kube
+#   ./test/run-all.sh --suite=edgelet-kube-lifecycle [--node=alpine|almalinux]
 #   ./test/run-all.sh --suite=nested-docker
 #   ./test/run-all.sh --suite=unit
 
@@ -38,6 +40,8 @@ Suites:
   image-pull-failure    Missing image stays queued; running controller stays up
   init                  Init packaging smokes
   lifecycle             Upgrade, crash, drain, reboot and uninstall (Ubuntu or Alpine)
+  edgelet-kube          Install, addons and pod placement of edgelet-kube
+  edgelet-kube-lifecycle  Restart, crash, reboot, backup, upgrade and uninstall of edgelet-kube
   nested-docker         Build edgelet image + nested Docker smokes (Mac host)
   unit                  go test internal/cgroups + supervisor (short)
 
@@ -76,6 +80,12 @@ run_suite() {
             ;;
         lifecycle)
             exec "${REPO_ROOT}/test/lifecycle/run-all.sh" "${FORWARD_ARGS[@]}"
+            ;;
+        edgelet-kube)
+            exec "${REPO_ROOT}/test/edgelet-kube/run-all.sh" "${FORWARD_ARGS[@]}"
+            ;;
+        edgelet-kube-lifecycle)
+            exec "${REPO_ROOT}/test/edgelet-kube/lifecycle/run-all.sh" "${FORWARD_ARGS[@]}"
             ;;
         nested-docker)
             exec "${REPO_ROOT}/test/embedded/run-all-nested-docker.sh" "${FORWARD_ARGS[@]}"
