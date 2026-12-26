@@ -49,7 +49,7 @@ make vulncheck-kube
 make test-linux-kube   # tests in Linux Docker
 ```
 
-Its tests in a Lima VM: `./test/edgelet-kube/run-all.sh`.
+Its tests in a Lima VM: [test/edgelet-kube/README.md](test/edgelet-kube/README.md).
 
 ## Build tools
 
